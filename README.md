@@ -298,30 +298,6 @@ http://localhost:4200
 
 ---
 
-# 📸 Screenshots
-
-Add screenshots of the following pages:
-
-- Login
-- Register
-- Dashboard
-- Transactions
-- Add Transaction
-- Budget
-- Analytics
-- Monthly Report
-
-Example:
-
-```
-screenshots/
-    login.png
-    dashboard.png
-    transactions.png
-    analytics.png
-```
-
----
 
 # 🚀 Future Enhancements
 
