@@ -1,0 +1,77 @@
+
+<div class="budget-container">
+
+  <h2>Monthly Budget</h2>
+  <mat-form-field appearance="outline" class="full-width">
+
+    <mat-label>Budget Amount</mat-label>
+
+    <input
+      matInput
+      type="number"
+      [(ngModel)]="budgetAmount"
+      placeholder="Enter your monthly budget">
+
+  </mat-form-field>
+
+  <br><br>
+
+  <button
+    mat-raised-button
+    color="primary"
+    class="full-width"
+    (click)="saveBudget()">
+
+    Save Budget
+
+  </button>
+
+  <hr>
+
+  <div class="budget-card">
+
+    <h3>Budget Summary</h3>
+
+    <div class="report-item">
+      <span class="label">Budget</span>
+      <span class="value">₹{{ budgetAmount }}</span>
+    </div>
+
+    <div class="report-item">
+      <span class="label">Total Spent</span>
+      <span class="value">₹{{ totalSpent }}</span>
+    </div>
+
+    <div class="report-item">
+      <span class="label">Remaining</span>
+      <span class="value">₹{{ remaining }}</span>
+    </div>
+
+    <div class="report-item">
+      <span class="label">Used</span>
+      <span class="value">{{ percentageUsed | number:'1.0-0' }}%</span>
+    </div>
+
+    <div class="progress-container">
+      <div
+        class="progress-bar"
+        [style.width.%]="percentageUsed"
+        [style.backgroundColor]="getProgressColor()">
+      </div>
+    </div>
+
+    <p *ngIf="percentageUsed >= 70 && percentageUsed < 90" class="warning">
+      ⚠️ You are close to reaching your budget.
+    </p>
+
+    <p *ngIf="percentageUsed >= 90 && percentageUsed <= 100" class="danger">
+      🚨 You have almost exhausted your budget.
+    </p>
+
+    <p *ngIf="totalSpent > budgetAmount" class="danger">
+      ❌ Budget exceeded by ₹{{ totalSpent - budgetAmount }}.
+    </p>
+
+  </div>
+
+</div>

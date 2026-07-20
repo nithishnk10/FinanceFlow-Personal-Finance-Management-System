@@ -1,0 +1,177 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Transactions</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <hr>
+    <div class="filters-container">
+      <div>
+        <mat-form-field appearance="outline">
+          <mat-label>Search Transactions</mat-label>
+
+          <input
+            matInput
+            type="text"
+            placeholder="Search..."
+            [(ngModel)]="searchText"
+            (input)="searchTransactions()">
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Type</mat-label>
+
+        <mat-select
+          [(ngModel)]="selectedType"
+          (selectionChange)="searchTransactions()">
+
+          <mat-option value="">All</mat-option>
+          <mat-option value="Income">Income</mat-option>
+          <mat-option value="Expense">Expense</mat-option>
+
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+
+        <mat-select
+          [(ngModel)]="selectedCategory"
+          (selectionChange)="searchTransactions()">
+
+          <mat-option value="">All</mat-option>
+
+          <mat-option
+            *ngFor="let category of categories"
+            [value]="category">
+            {{ category }}
+          </mat-option>
+
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Sort By</mat-label>
+
+        <mat-select
+          [(ngModel)]="selectedSort"
+          (selectionChange)="searchTransactions()">
+
+          <mat-option value="">None</mat-option>
+          <mat-option value="newest">Newest First</mat-option>
+          <mat-option value="oldest">Oldest First</mat-option>
+          <mat-option value="lowToHigh">Amount: Low to High</mat-option>
+          <mat-option value="highToLow">Amount: High to Low</mat-option>
+
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="button-container">
+
+      <button
+        mat-raised-button
+        color="primary"
+        routerLink="/transactions/add">
+
+        <mat-icon>add</mat-icon>
+        Add Transaction
+
+      </button>
+
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="exportToPDF()">
+
+        Export PDF
+
+      </button>
+
+      <button
+        mat-raised-button
+        color="accent"
+        (click)="exportToExcel()">
+
+        Export Excel
+
+      </button>
+
+    </div>
+
+    <br><br>
+
+    <table class="transactions-table">
+
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Category</th>
+          <th>Payment</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let transaction of transactions">
+
+          <td>
+            <span
+              [style.background]="transaction.type === 'Income' ? '#4CAF50' : '#F44336'"
+              style="
+                color: white;
+                padding: 4px 10px;
+                border-radius: 20px;
+                font-size: 13px;
+                font-weight: 600;
+              ">
+              {{ transaction.type }}
+            </span>
+          </td>
+          <td>
+            <span
+              [style.color]="transaction.type === 'Income' ? 'green' : 'red'"
+              [style.fontWeight]="'bold'">
+
+              ₹ {{ transaction.amount }}
+
+            </span>
+          </td>
+          <td>{{ transaction.category }}</td>
+          <td>{{ transaction.paymentMethod }}</td>
+          <td>{{ transaction.description }}</td>
+          <td>{{ transaction.date | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <button
+              mat-raised-button
+              color="primary"
+              (click)="editTransaction(transaction._id)">
+
+              <mat-icon>edit</mat-icon>
+              Edit
+
+            </button>
+          </td>
+          <td>
+            <button
+              mat-raised-button
+              color="warn"
+              (click)="deleteTransaction(transaction._id)">
+
+              <mat-icon>delete</mat-icon>
+              Delete
+
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+  </mat-card-content>
+</mat-card>

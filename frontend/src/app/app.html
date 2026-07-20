@@ -1,0 +1,12 @@
+<nav *ngIf="showNavbar">
+  <a routerLink="/dashboard">Dashboard</a> |
+  <a routerLink="/transactions">Transactions</a> |
+  <a routerLink="/budget">Budget</a> |
+  <a routerLink="/analytics">Analytics</a> |
+  <a routerLink="/report">Monthly Report</a> |
+  <a (click)="logout()">Logout</a>
+</nav>
+
+<hr>
+
+<router-outlet></router-outlet>

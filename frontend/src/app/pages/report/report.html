@@ -1,0 +1,42 @@
+<div class="report-container">
+
+  <h2 class="report-title">Monthly Report</h2>
+
+  <div *ngIf="loading">
+    Loading...
+  </div>
+
+  <div *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="report">
+
+    <div class="report-item">
+      <span class="label">Total Income</span>
+      <span class="value">₹{{ report.totalIncome }}</span>
+    </div>
+
+    <div class="report-item">
+      <span class="label">Total Expense</span>
+      <span class="value">₹{{ report.totalExpense }}</span>
+    </div>
+
+    <div class="report-item">
+      <span class="label">Total Savings</span>
+      <span class="value">₹{{ report.totalSavings }}</span>
+    </div>
+
+    <div class="report-item">
+      <span class="label">Total Transactions</span>
+      <span class="value">{{ report.totalTransactions }}</span>
+    </div>
+
+    <div class="report-item">
+      <span class="label">Top Spending Category</span>
+      <span class="value">{{ report.topSpendingCategory }}</span>
+    </div>
+
+  </div>
+
+</div>

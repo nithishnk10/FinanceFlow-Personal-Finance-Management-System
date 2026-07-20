@@ -1,0 +1,48 @@
+<div class="dashboard-container">
+  <div *ngIf="dashboardData">
+    <h1>FinanceFlow Dashboard</h1>
+
+    <div class="dashboard-card">
+
+      <div class="report-item">
+        <span class="label">Current Balance</span>
+        <span class="value">₹ {{ dashboardData.currentBalance }}</span>
+      </div>
+
+      <div class="report-item">
+        <span class="label">Total Income</span>
+        <span class="value">₹ {{ dashboardData.totalIncome }}</span>
+      </div>
+
+      <div class="report-item">
+        <span class="label">Total Expense</span>
+        <span class="value">₹ {{ dashboardData.totalExpense }}</span>
+      </div>
+
+      <div class="report-item">
+        <span class="label">Total Savings</span>
+        <span class="value">₹ {{ dashboardData.totalSavings }}</span>
+      </div>
+
+      <div class="report-item">
+        <span class="label">Top Spending Category</span>
+        <span class="value">{{ dashboardData.topSpendingCategory }}</span>
+      </div>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+      <h2>Recent Transactions</h2>
+
+      <ul>
+        <li *ngFor="let transaction of dashboardData.recentTransactions">
+          {{ transaction.type }} - ₹{{ transaction.amount }} - {{ transaction.category }}
+        </li>
+      </ul>
+
+    </div>
+
+  </div>
+</div>
